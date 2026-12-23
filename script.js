@@ -582,15 +582,6 @@ document.addEventListener("DOMContentLoaded",function(){
     if(audio && Number.isFinite(audio.duration) && audio.duration>0) audio.currentTime=(Number(playlistProgress.value)/100)*audio.duration;
   });
 
-  const exploreNav=qs("#exploreNav"),backToLibrary=qs("#backToLibrary"),exploreForm=qs("#exploreForm");
-  if(exploreNav) exploreNav.addEventListener("click",showExplore);
-  if(backToLibrary) backToLibrary.addEventListener("click",showLibrary);
-  if(exploreForm) exploreForm.addEventListener("submit",function(event){
-    event.preventDefault();
-    const input=qs("#exploreSearch");
-    const query=input?input.value.trim():"";
-    if(query) searchExplore(query);
-  });
   const enterButton=qs("#enterExperience");
   const closeButton=qs("#closeSetup");
   const backdrop=qs(".setup-backdrop");
