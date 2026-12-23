@@ -2293,3 +2293,5 @@ body:before,body:after{display:none!important;opacity:0!important;background:non
 @media(prefers-reduced-motion:reduce){
   .intro,.intro-copy,.intro-copy strong{animation:none;transition:none}
 }
+
+.track-art{overflow:hidden}.track-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}.playlist-player-art{overflow:hidden}.playlist-player-art img{display:block;width:100%;height:100%;object-fit:cover}
