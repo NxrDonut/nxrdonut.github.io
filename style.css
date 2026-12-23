@@ -2180,3 +2180,40 @@ body :is(h1,h2,h3,h4,strong,b,.logo,.playlist-brand,.playlist-side-link b,.track
   box-shadow:none;
 }
 @media(max-width:700px){.hero-inner{padding:0;border-radius:0}.hero-inner:hover{transform:none}}
+
+
+/* Smooth vertical charcoal-to-black atmosphere */
+html,body{
+  background:#000!important;
+}
+body{
+  background:linear-gradient(
+    to bottom,
+    #555 0%,
+    #393939 12%,
+    #202020 30%,
+    #0b0b0b 58%,
+    #000 70%,
+    #000 100%
+  )!important;
+  background-attachment:fixed!important;
+  transition:background-color 1.2s cubic-bezier(.2,.8,.2,1)!important;
+}
+body:before{
+  opacity:.12!important;
+  background:linear-gradient(to bottom,rgba(255,255,255,.08),transparent 42%,rgba(0,0,0,.2))!important;
+  filter:blur(12px)!important;
+  animation:none!important;
+  transition:opacity 1.2s cubic-bezier(.2,.8,.2,1)!important;
+}
+body:after{
+  opacity:.12!important;
+  background:linear-gradient(to bottom,rgba(190,190,190,.12),transparent 48%,rgba(0,0,0,.08))!important;
+  filter:blur(12px)!important;
+  animation:none!important;
+  transition:opacity 1.2s cubic-bezier(.2,.8,.2,1)!important;
+}
+.hero{
+  background:linear-gradient(to bottom,rgba(255,255,255,.025),transparent 70%,rgba(0,0,0,.08))!important;
+  transition:background 1.2s cubic-bezier(.2,.8,.2,1)!important;
+}
