@@ -1766,3 +1766,20 @@ body[data-cursor="classic"] .cursor-glow{opacity:.25}
   .track-play-mark{width:18px}
 }
 
+
+
+/* Functional compact navigation menu */
+.menu-toggle{display:none;width:34px;height:34px;flex:0 0 34px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid rgba(255,255,255,.12);border-radius:8px;background:rgba(8,8,8,.88);color:#fff;cursor:pointer;z-index:22}
+.menu-toggle span{display:block;width:14px;height:1.5px;background:#aaa;border-radius:2px;transition:transform .22s,opacity .22s,background .22s}
+.menu-toggle:hover span{background:#fff}
+.menu-toggle.active span:first-child{transform:translateY(6.5px) rotate(45deg)}
+.menu-toggle.active span:nth-child(2){opacity:0}
+.menu-toggle.active span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
+@media(max-width:800px){
+  .nav{position:fixed}
+  .menu-toggle{display:flex}
+  .nav nav{display:flex;position:absolute;top:calc(100% - 3px);right:5vw;min-width:170px;flex-direction:column;gap:0;padding:7px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:rgba(8,8,8,.97);backdrop-filter:blur(18px);box-shadow:0 18px 45px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-7px);pointer-events:none;transition:opacity .2s,transform .2s,visibility .2s}
+  .nav nav.menu-open{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+  .nav nav a{display:block;padding:13px 14px;color:#aaa;font-size:11px;border-radius:6px}
+  .nav nav a:hover,.nav nav a:focus-visible{background:rgba(255,255,255,.06);color:#fff}
+}
