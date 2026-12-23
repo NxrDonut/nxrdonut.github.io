@@ -1874,3 +1874,9 @@ body:has(.setup-modal.playlist-mode.open) .music-controls .music-skip{width:36px
  body:has(.setup-modal.playlist-mode.open) .music-copy,body:has(.setup-modal.playlist-mode.open) .music .wave,body:has(.setup-modal.playlist-mode.open) .music #musicTime{display:none}
  body:has(.setup-modal.playlist-mode.open) .music-controls{justify-content:center;gap:4px}
 }
+
+/* Keep the playlist shell out of the first-entry setup dialog. */
+.playlist-sidebar{display:none}
+.playlist-content{display:contents}
+.setup-modal.playlist-mode .playlist-sidebar{display:flex}
+.setup-modal.playlist-mode .playlist-content{display:block}
