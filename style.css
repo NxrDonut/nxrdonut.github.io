@@ -2394,3 +2394,27 @@ body{
   background-repeat:no-repeat!important;
   background-size:100% 100vh!important;
 }
+
+
+/* Deep black at the bottom, rising through black and charcoal into light grey. */
+html,body{min-height:100%;background:#000!important}
+body{
+  background:linear-gradient(180deg,
+    #b8b8b8 0%,
+    #999999 10%,
+    #777777 22%,
+    #555555 36%,
+    #383838 50%,
+    #202020 64%,
+    #0d0d0d 78%,
+    #030303 90%,
+    #000000 96%,
+    #000000 100%
+  )!important;
+  background-attachment:fixed!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100vh!important;
+}
+body:before,body:after{display:none!important;content:none!important;opacity:0!important;filter:none!important}
+.hero,.hero-grid,.hero-glow{background:transparent!important;filter:none!important;backdrop-filter:none!important}
+.hero-glow{display:none!important}
