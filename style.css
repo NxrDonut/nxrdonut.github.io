@@ -2083,3 +2083,21 @@ body:after{opacity:.28!important;background:radial-gradient(ellipse at 50% 42%,r
  .intro:before,.intro-grid,.intro-copy{animation:none!important}
  .intro.hide{transition:opacity .2s,visibility .2s,filter .2s}
 }
+
+
+/* NXR Music: custom identity and a player that lives at the end of the playlist */
+.playlist-brand{gap:11px;margin-left:3px;letter-spacing:-.055em}
+.playlist-brand-mark{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:linear-gradient(145deg,#f2f2f2,#999);color:#080808;box-shadow:0 5px 22px rgba(255,255,255,.12);overflow:hidden}
+.playlist-brand-mark svg{display:block;width:23px;height:23px}
+.playlist-brand>b{font-size:15px;letter-spacing:.025em}
+.playlist-brand>b span{color:#777;letter-spacing:.09em;font-weight:600}
+.setup-modal.playlist-mode .setup-grid{display:block;max-width:1000px;margin:0 auto;padding:20px 0 34px}
+.setup-modal.playlist-mode .song-section{width:100%;min-width:0}
+.setup-modal.playlist-mode .track-choices{max-height:none;overflow:visible}
+.setup-modal.playlist-mode .playlist-player{position:relative;inset:auto;z-index:1;grid-template-columns:minmax(150px,.8fr) minmax(260px,1.2fr);width:100%;margin:28px 0 0;padding:17px 20px 19px;border:1px solid rgba(255,255,255,.12);border-radius:13px;background:linear-gradient(120deg,#111,#070707);box-shadow:0 16px 42px rgba(0,0,0,.38);backdrop-filter:blur(14px)}
+.setup-modal.playlist-mode .playlist-content{padding-bottom:42px}
+@media(max-width:700px){
+  .setup-modal.playlist-mode .setup-grid{padding-top:14px}
+  .setup-modal.playlist-mode .playlist-player{grid-template-columns:1fr;gap:13px;margin-top:20px;padding:15px}
+  .setup-modal.playlist-mode .playlist-player-track{justify-content:center}
+}
