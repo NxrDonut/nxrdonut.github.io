@@ -358,28 +358,31 @@ document.addEventListener("DOMContentLoaded",function(){
   async function enter(){
     if(entered || !intro) return;
     entered=true;
+    index=0;
     closeSetup();
     intro.classList.add("hide");
     document.body.classList.remove("locked");
     apply();
+    render();
+
+    // Start playback directly inside the user's click/keypress gesture.
+    if(audio){
+      recordTrackPlay(0);
+      audio.play().catch(function(){});
+    }
+    if(wave) wave.classList.remove("paused");
 
     const profileRemote=await hitCounter("profile-views");
     const profile=qs("#viewCount");
     if(profile && profileRemote!==null) profile.textContent=formatCount(PROFILE_BASE_VIEWS+profileRemote);
-
-    if(audio){
-      recordTrackPlay(index);
-      audio.play().catch(function(){});
-    }
-    if(wave) wave.classList.remove("paused");
   }
 
   if(intro){
-    intro.addEventListener("click",openSetup);
+    intro.addEventListener("click",enter);
     intro.addEventListener("keydown",function(event){
       if(event.key==="Enter" || event.key===" "){
         event.preventDefault();
-        openSetup();
+        enter();
       }
     });
   }
