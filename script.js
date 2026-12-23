@@ -376,7 +376,7 @@ document.addEventListener("DOMContentLoaded",function(){
     const panel=qs("#explorePanel"),list=qs("#trackChoices"),toolbar=qs(".track-library-toolbar"),count=qs("#trackSearchCount"),nav=qs(".setup-track-nav");
     if(panel) panel.hidden=true;
     [list,toolbar,count,nav].forEach(function(el){if(el) el.hidden=false;});
-    qsa(".playlist-side-link").forEach(function(el){el.classList.toggle("active",!el.id || el.id!=="exploreNav");});
+    qsa(".playlist-side-link").forEach(function(el,i){el.classList.toggle("active",i===0);});
   }
 
   function buildTracks(){
