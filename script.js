@@ -258,7 +258,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if(audio && audio.getAttribute("src")!==track.src){
       const wasPlaying=!audio.paused;
       audio.src=track.src;
-      audio.load();
+      audio.currentTime=0;
       if(wasPlaying) audio.play().catch(function(){});
     }
     updatePlaylistPlayer();
