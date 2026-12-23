@@ -66,6 +66,7 @@ document.addEventListener("DOMContentLoaded",function(){
   });
 
   let entered=false;
+  let playlistCloseTimer=null;
   let index=0;
   let trackOrder=tracks.map(function(track,i){return i;});
   const ADDED_TRACKS_KEY="nxrdonut-added-tracks-v1";
@@ -464,7 +465,17 @@ document.addEventListener("DOMContentLoaded",function(){
 
   function closeSetup(){
     if(!setup) return;
-    setup.classList.remove("open","playlist-mode");
+    if(setup.classList.contains("playlist-mode")){
+      setup.classList.remove("open");
+      setup.setAttribute("aria-hidden","true");
+      if(playlistCloseTimer) clearTimeout(playlistCloseTimer);
+      playlistCloseTimer=setTimeout(function(){
+        setup.classList.remove("playlist-mode");
+        playlistCloseTimer=null;
+      },380);
+      return;
+    }
+    setup.classList.remove("open");
     setup.setAttribute("aria-hidden","true");
   }
 
@@ -562,9 +573,11 @@ document.addEventListener("DOMContentLoaded",function(){
 
   function openPlaylist(){
     if(!setup) return;
+    if(playlistCloseTimer){clearTimeout(playlistCloseTimer);playlistCloseTimer=null;}
     render();
-    setup.classList.add("playlist-mode","open");
+    setup.classList.add("playlist-mode");
     setup.setAttribute("aria-hidden","false");
+    requestAnimationFrame(function(){requestAnimationFrame(function(){setup.classList.add("open");});});
   }
   if(musicLibraryToggle){
     musicLibraryToggle.addEventListener("click",function(event){event.stopPropagation();openPlaylist();});
