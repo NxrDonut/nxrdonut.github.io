@@ -2374,3 +2374,23 @@ body{
   transition:none!important;
   animation:none!important;
 }
+
+
+/* Longer, darker charcoal-to-black background blend. */
+html,body{min-height:100%;background:#000!important}
+body{
+  background:linear-gradient(180deg,
+    #383838 0%,
+    #333333 12%,
+    #2b2b2b 26%,
+    #222222 42%,
+    #181818 58%,
+    #101010 72%,
+    #080808 86%,
+    #030303 96%,
+    #000000 100%
+  )!important;
+  background-attachment:fixed!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100vh!important;
+}
