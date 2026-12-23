@@ -2250,3 +2250,46 @@ body:before,body:after{display:none!important;opacity:0!important;background:non
 @media(prefers-reduced-motion:reduce){
   .setup-modal.playlist-mode,.setup-modal.playlist-mode .setup-card{transition:none!important;transform:none!important}
 }
+
+
+/* Refined entry screen */
+.intro{
+  background:#000;
+  opacity:1;
+  transform:scale(1);
+  transition:opacity .72s cubic-bezier(.22,.75,.18,1),transform .85s cubic-bezier(.22,.75,.18,1),visibility .72s;
+  will-change:opacity,transform;
+}
+.intro.hide{
+  opacity:0;
+  visibility:hidden;
+  transform:scale(1.018);
+  pointer-events:none;
+}
+.intro-copy{
+  padding:24px;
+  transform:translateY(0);
+  animation:introTextIn .9s cubic-bezier(.2,.8,.2,1) both;
+}
+.intro-copy strong{
+  display:block;
+  font-family:"Manrope","DM Sans",sans-serif;
+  font-size:clamp(18px,2.35vw,29px);
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:.045em;
+  color:#f7f7f7;
+  text-shadow:0 0 8px rgba(255,255,255,.55),0 0 24px rgba(255,255,255,.24),0 0 48px rgba(255,255,255,.1);
+  animation:introGlow 3.2s ease-in-out infinite;
+}
+@keyframes introTextIn{
+  from{opacity:0;transform:translateY(9px);filter:blur(5px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+@keyframes introGlow{
+  0%,100%{text-shadow:0 0 7px rgba(255,255,255,.45),0 0 20px rgba(255,255,255,.2),0 0 42px rgba(255,255,255,.08)}
+  50%{text-shadow:0 0 10px rgba(255,255,255,.72),0 0 28px rgba(255,255,255,.3),0 0 58px rgba(255,255,255,.13)}
+}
+@media(prefers-reduced-motion:reduce){
+  .intro,.intro-copy,.intro-copy strong{animation:none;transition:none}
+}
