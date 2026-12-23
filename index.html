@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css?v=17">
+<link rel="stylesheet" href="./style.css?v=18">
 </head>
 <body class="locked">
 <div id="intro" class="intro" role="button" tabindex="0" aria-label="Click anywhere to enter experience">
@@ -46,7 +46,10 @@
   <div id="trackChoices" class="track-choices"></div>
   <div class="setup-track-nav"><button id="prevTrack" type="button">‹ PREVIOUS</button><button id="nextTrack" type="button">NEXT ›</button></div>
 </div>
-</div><button id="enterExperience" class="setup-enter" type="button">ENTER EXPERIENCE <span>→</span></button>
+<div class="playlist-player" role="group" aria-label="Playlist playback controls">
+  <div class="playlist-player-track"><span class="playlist-player-art">NX</span><span><strong id="playlistCurrentTitle">Hoes Come Easy</strong><small id="playlistCurrentArtist">FOREVER$TRONG</small></span></div>
+  <div class="playlist-player-main"><div class="playlist-player-buttons"><button id="playlistBottomPrev" type="button" aria-label="Previous song">‹</button><button id="playlistBottomToggle" class="main-play" type="button" aria-label="Play music">▶</button><button id="playlistBottomNext" type="button" aria-label="Next song">›</button></div><div class="playlist-player-timeline"><span id="playlistElapsed">00:00</span><input id="playlistProgress" type="range" min="0" max="100" step=".1" value="0" aria-label="Song progress"><span id="playlistDuration">--:--</span></div></div>
+</div></div><button id="enterExperience" class="setup-enter" type="button">ENTER EXPERIENCE <span>→</span></button>
 </div></section></div>
 
 <div class="edge edge-t"></div><div class="edge edge-r"></div><div class="edge edge-b"></div><div class="edge edge-l"></div>
@@ -101,6 +104,6 @@
 
 <footer class="footer"><span>NXR / DONUT</span><small>BUILT WITH INTENT</small></footer>
 <audio id="audio" src="./music/song1.mp3" preload="auto"></audio>
-<script src="./script.js?v=42"></script>
+<script src="./script.js?v=43"></script>
 </body>
 </html>
