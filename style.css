@@ -2348,3 +2348,21 @@ body{
   background-repeat:no-repeat!important;
   background-size:100% 100vh!important;
 }
+
+
+/* Subtle reverse fade: a slim black base blending gradually into charcoal grey */
+html,body{min-height:100%;background:#000!important}
+body{
+  background:linear-gradient(180deg,
+    #555555 0%,
+    #414141 18%,
+    #303030 38%,
+    #1d1d1d 62%,
+    #0b0b0b 84%,
+    #000000 92%,
+    #000000 100%
+  )!important;
+  background-attachment:fixed!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100vh!important;
+}
