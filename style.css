@@ -2418,3 +2418,37 @@ body{
 body:before,body:after{display:none!important;content:none!important;opacity:0!important;filter:none!important}
 .hero,.hero-grid,.hero-glow{background:transparent!important;filter:none!important;backdrop-filter:none!important}
 .hero-glow{display:none!important}
+
+
+/* Polished click-to-enter prompt and a clearly visible exit transition. */
+#intro.intro{
+  opacity:1!important;
+  visibility:visible!important;
+  transform:scale(1)!important;
+  transition:opacity .85s cubic-bezier(.22,.75,.18,1),transform .95s cubic-bezier(.22,.75,.18,1),visibility .85s!important;
+  will-change:opacity,transform;
+}
+#intro.intro.hide{
+  opacity:0!important;
+  visibility:hidden!important;
+  transform:scale(1.025)!important;
+  pointer-events:none!important;
+}
+#intro.intro .intro-copy strong{
+  display:block!important;
+  font-family:"Manrope","DM Sans",sans-serif!important;
+  font-size:clamp(19px,2.5vw,30px)!important;
+  font-weight:800!important;
+  letter-spacing:.035em!important;
+  line-height:1.25!important;
+  color:#fff!important;
+  text-shadow:0 0 8px rgba(255,255,255,.7),0 0 22px rgba(255,255,255,.38),0 0 48px rgba(255,255,255,.2)!important;
+  animation:entryPromptGlow 2.8s ease-in-out infinite!important;
+}
+@keyframes entryPromptGlow{
+  0%,100%{text-shadow:0 0 7px rgba(255,255,255,.55),0 0 20px rgba(255,255,255,.28),0 0 42px rgba(255,255,255,.12)}
+  50%{text-shadow:0 0 12px rgba(255,255,255,.9),0 0 30px rgba(255,255,255,.48),0 0 62px rgba(255,255,255,.24)}
+}
+@media(prefers-reduced-motion:reduce){
+  #intro.intro,#intro.intro .intro-copy strong{animation:none!important;transition:none!important}
+}
