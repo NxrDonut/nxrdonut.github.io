@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded",function(){
   const trackSearchCount=qs("#trackSearchCount");
   const trackSort=qs("#trackSort");
   const shuffleButton=qs("#shuffleTracks");
+  const musicLibraryToggle=qs("#musicLibraryToggle");
 
   const tracks=[
     ["Hoes Come Easy","FOREVER$TRONG"],
@@ -259,7 +260,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if(!box) return;
     box.innerHTML=tracks.map(function(track,i){
       return '<button class="track-choice" type="button" data-i="'+i+'" aria-label="Play or select '+track.title+' by '+track.artist+'" aria-pressed="false">'+
-        '<span class="track-play-mark" aria-hidden="true">▶</span>'+
+        '<span class="track-play-mark" aria-hidden="true">▶</span><span class="track-art art-'+(i%8)+'" aria-hidden="true">'+String(track.title).slice(0,1).toUpperCase()+'</span>'+
         '<span class="track-info"><strong>'+track.title+'</strong><small>'+track.artist+'</small></span></button>';
     }).join("");
     box.addEventListener("click",function(event){
@@ -280,13 +281,14 @@ document.addEventListener("DOMContentLoaded",function(){
     if(entered || !setup) return;
     render();
     apply();
+    setup.classList.remove("playlist-mode");
     setup.classList.add("open");
     setup.setAttribute("aria-hidden","false");
   }
 
   function closeSetup(){
     if(!setup) return;
-    setup.classList.remove("open");
+    setup.classList.remove("open","playlist-mode");
     setup.setAttribute("aria-hidden","true");
   }
 
@@ -381,6 +383,24 @@ document.addEventListener("DOMContentLoaded",function(){
       }
     });
   }
+
+  function openPlaylist(){
+    if(!setup) return;
+    render();
+    setup.classList.add("playlist-mode","open");
+    setup.setAttribute("aria-hidden","false");
+  }
+  if(musicLibraryToggle){
+    musicLibraryToggle.addEventListener("click",function(event){event.stopPropagation();openPlaylist();});
+  }
+  const playlistPlay=qs("#playlistPlay");
+  const playlistShuffle=qs("#playlistShuffle");
+  if(playlistPlay) playlistPlay.addEventListener("click",function(){
+    if(!audio) return;
+    if(audio.paused){recordTrackPlay(index);audio.play().catch(function(){});}
+    else audio.pause();
+  });
+  if(playlistShuffle) playlistShuffle.addEventListener("click",shufflePlaylist);
 
   const enterButton=qs("#enterExperience");
   const closeButton=qs("#closeSetup");
