@@ -414,24 +414,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if(profile && profileRemote!==null) profile.textContent=formatCount(PROFILE_BASE_VIEWS+profileRemote);
   }
 
-  const customCursor=qs("#customCursor");
-  if(customCursor && window.matchMedia("(pointer:fine)").matches){
-    document.addEventListener("mousemove",function(event){
-      customCursor.style.left=event.clientX+"px";
-      customCursor.style.top=event.clientY+"px";
-      customCursor.classList.add("visible");
-    },{passive:true});
-    document.addEventListener("mouseleave",function(){customCursor.classList.remove("visible");});
-    document.addEventListener("mouseenter",function(){customCursor.classList.add("visible");});
-    document.addEventListener("mousedown",function(){customCursor.classList.add("down");});
-    document.addEventListener("mouseup",function(){customCursor.classList.remove("down");});
-    qsa("a,button,input,select,[role='button']").forEach(function(el){
-      el.addEventListener("mouseenter",function(){customCursor.classList.add("hovering");});
-      el.addEventListener("mouseleave",function(){customCursor.classList.remove("hovering");});
-    });
-  }
-
-  if(intro){
+    if(intro){
     intro.addEventListener("click",enter);
     intro.addEventListener("keydown",function(event){
       if(event.key==="Enter" || event.key===" "){
