@@ -19,7 +19,7 @@
 <div id="setupModal" class="setup-modal" aria-hidden="true">
 <div class="setup-backdrop"></div>
 <section class="setup-card" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
-<aside class="playlist-sidebar"><div class="playlist-brand"><span class="playlist-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 24V8l20 16V8M6 8l20 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24L26 8" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".42"/></svg></span><b>Music</b></div><div class="playlist-side-links"><span class="playlist-side-link active">⌂ <b>Home</b></span><button class="playlist-side-link" id="exploreNav" type="button">◎ <b>Explore</b></button></div><div class="playlist-side-divider"></div><div class="playlist-side-caption">YOUR PLAYLISTS</div><div class="playlist-side-current">▦ <span><b>NxrDonut lp.z</b><small>Nxr donut</small></span></div></aside>
+<aside class="playlist-sidebar"><div class="playlist-brand"><span class="playlist-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M6 24V8l20 16V8M6 8l20 16" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24L26 8" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".42"/></svg></span><b>Music</b></div><div class="playlist-side-links"><span class="playlist-side-link active">⌂ <b>Home</b></span></div><div class="playlist-side-divider"></div><div class="playlist-side-caption">YOUR PLAYLISTS</div><div class="playlist-side-current">▦ <span><b>NxrDonut lp.z</b><small>Nxr donut</small></span></div></aside>
 <div class="playlist-content">
 <div class="setup-top"><div><small>YOUR LIBRARY / PLAYLIST</small><h2 id="setupTitle">NxrDonut lp.z</h2><p>Playlist · Unlisted · 2026</p></div><button id="closeSetup" class="setup-close" type="button" aria-label="Close playlist">×</button></div>
 <div class="playlist-hero"><div class="playlist-cover" aria-label="NxrDonut playlist artwork"><img src="./black-playlist-cover.svg" alt="Plain black NxrDonut playlist artwork"></div><div class="playlist-hero-copy"><h1>NxrDonut lp.z</h1><p><span class="playlist-avatar">N</span> Nxr donut</p><small>Playlist · Unlisted · 2026</small><small>39 tracks · Your personal soundtrack</small><div class="playlist-actions"><button id="playlistPlay" type="button" aria-label="Play playlist">▶ <b>PLAY</b></button><button id="playlistShuffle" type="button" aria-label="Shuffle playlist">⤨ <b>SHUFFLE</b></button></div></div></div>
@@ -34,12 +34,7 @@
   </div>
   <div id="trackSearchCount" class="track-search-count" aria-live="polite">39 TRACKS</div>
   <div id="trackChoices" class="track-choices"></div>
-  <section id="explorePanel" class="explore-panel" hidden aria-label="Explore music">
-    <div class="explore-heading"><div><small>DISCOVER SOMETHING NEW</small><h2>Explore music</h2><p>Search songs and add them to your playlist.</p></div><button id="backToLibrary" type="button">← YOUR PLAYLIST</button></div>
-    <form id="exploreForm" class="explore-search"><input id="exploreSearch" type="search" placeholder="Search songs, artists or albums…" autocomplete="off" aria-label="Search music"><button type="submit">SEARCH</button></form>
-    <p id="exploreStatus" class="explore-status" aria-live="polite">Search the music catalogue to find your next track.</p>
-    <div id="exploreResults" class="explore-results"></div>
-  </section>
+
   <div class="setup-track-nav"><button id="prevTrack" type="button">‹ PREVIOUS</button><button id="nextTrack" type="button">NEXT ›</button></div>
 </div>
 <div class="playlist-player" role="group" aria-label="Playlist playback controls">
