@@ -383,32 +383,43 @@ document.addEventListener("DOMContentLoaded",function(){
 
   const artworkCache=new Set();
   async function resolveTrackArtwork(track){
+    if(!track || track.artwork) return;
     const key=track.title+"|"+track.artist;
-    if(!track || track.artwork || artworkCache.has(key)) return;
+    if(artworkCache.has(key)) return;
     artworkCache.add(key);
+    const clean=value=>String(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+    const title=clean(track.title),artist=clean(track.artist.split(/[·&]/)[0]);
+    const score=item=>{
+      const t=clean(item.trackName||item.title),a=clean(item.artistName||item.artist);
+      return (t===title?5:(t.includes(title)||title.includes(t)?2:0))+(a===artist?5:(a.includes(artist)||artist.includes(a)?2:0));
+    };
+    const apply=url=>{
+      if(!url || track.artwork) return;
+      track.artwork=url;
+      const row=qs('.track-choice[data-i="'+tracks.indexOf(track)+'"] .track-art');
+      if(row) row.innerHTML='<img src="'+url+'" alt="" loading="lazy">';
+      if(tracks[index]===track) updatePlaylistPlayer();
+    };
     try{
-      const response=await fetch("https://itunes.apple.com/search?term="+encodeURIComponent(track.title+" "+track.artist)+"&entity=song&limit=8");
+      const response=await fetch("https://itunes.apple.com/search?term="+encodeURIComponent(track.title+" "+track.artist)+"&entity=song&limit=12");
+      if(response.ok){
+        const data=await response.json();
+        const results=(data.results||[]).filter(item=>item.artworkUrl100).sort((x,y)=>score(y)-score(x));
+        if(results[0] && score(results[0])>=6){apply(results[0].artworkUrl100.replace(/\\d+x\\d+bb\\./,"600x600bb."));return;}
+      }
+    }catch(e){}
+    try{
+      const response=await fetch("https://api.deezer.com/search?q="+encodeURIComponent(track.title+" "+track.artist));
       if(!response.ok) return;
       const data=await response.json();
-      const clean=value=>String(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
-      const title=clean(track.title),artist=clean(track.artist.split(/[·&]/)[0]);
-      const results=(data.results||[]).filter(item=>item.artworkUrl100);
-      results.sort((a,b)=>{
-        const score=item=>(clean(item.trackName)===title?3:clean(item.trackName).includes(title)||title.includes(clean(item.trackName))?1:0)+(clean(item.artistName).includes(artist)||artist.includes(clean(item.artistName))?2:0);
-        return score(b)-score(a);
-      });
-      if(results[0]){
-        track.artwork=results[0].artworkUrl100.replace(/\d+x\d+bb\./,"600x600bb.");
-        const row=qs('.track-choice[data-i="'+tracks.indexOf(track)+'"] .track-art');
-        if(row) row.innerHTML="<img src=\""+track.artwork+"\" alt=\"\" loading=\"lazy\">";
-        if(tracks[index]===track) updatePlaylistPlayer();
-      }
+      const results=(data.data||[]).filter(item=>item.album&&(item.album.cover_xl||item.album.cover_big)).sort((x,y)=>score(y)-score(x));
+      if(results[0] && score(results[0])>=6) apply(results[0].album.cover_xl||results[0].album.cover_big);
     }catch(e){}
   }
   function loadTrackArtworks(){
     let cursor=0;
-    async function worker(){while(cursor<tracks.length){const track=tracks[cursor++];await resolveTrackArtwork(track);}}
-    for(let i=0;i<4;i++) worker();
+    const worker=async()=>{while(cursor<tracks.length){const track=tracks[cursor++];await resolveTrackArtwork(track);}};
+    Promise.all(Array.from({length:4},worker));
   }
 
   function buildTracks(){
