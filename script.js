@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded",function(){
     ["Took Her to the O (Slowed)","King Von"],
     ["I LOVE YOU SO JUMPSTYLE","HUSSVRX"]
   ].map(function(x,i){
-    return {src:"./music/song"+(i+1)+".mp3",title:x[0],artist:x[1]};
+    return {src:"./music/song"+(i+1)+".mp3",title:x[0],artist:x[1],artwork:""};
   });
 
   let entered=false;
@@ -235,6 +235,8 @@ document.addEventListener("DOMContentLoaded",function(){
     const toggle=qs("#playlistBottomToggle");
     if(current) current.textContent=tracks[index].title;
     if(artist) artist.textContent=tracks[index].artist;
+    const playerArt=qs(".playlist-player-art");
+    if(playerArt){const artwork=tracks[index].artwork;if(artwork){playerArt.innerHTML="<img src=\""+artwork+"\" alt=\"\">";playerArt.classList.add("has-art");}else{playerArt.textContent="NX";playerArt.classList.remove("has-art");}}
     if(elapsed) elapsed.textContent=audio?formatTrackTime(audio.currentTime):"00:00";
     if(duration) duration.textContent=audio?formatTrackTime(audio.duration):"--:--";
     if(progress && audio && Number.isFinite(audio.duration) && audio.duration>0){
@@ -306,7 +308,7 @@ document.addEventListener("DOMContentLoaded",function(){
     if(!track || !track.previewUrl) return;
     const existing=tracks.findIndex(function(item){return item.src===track.previewUrl;});
     if(existing>=0){showLibrary();index=existing;render();return;}
-    tracks.push({title:track.title,artist:track.artist,src:track.previewUrl,added:true});
+    tracks.push({title:track.title,artist:track.artist,src:track.previewUrl,artwork:track.artwork||"",added:true});
     trackOrder.push(tracks.length-1);
     trackPlayCounts.push(0);
     saveAddedTracks();
@@ -320,7 +322,7 @@ document.addEventListener("DOMContentLoaded",function(){
       button.setAttribute("aria-label","Play or select "+track.title+" by "+track.artist);
       button.setAttribute("aria-pressed","false");
       const mark=document.createElement("span");mark.className="track-play-mark";mark.textContent="▶";
-      const art=document.createElement("span");art.className="track-art art-"+(i%8);art.textContent=track.title.slice(0,1).toUpperCase();
+      const art=document.createElement("span");art.className="track-art art-"+(i%8);if(track.artwork){art.innerHTML="<img src=\""+track.artwork+"\" alt=\"\" loading=\"lazy\">";}else{art.textContent=track.title.slice(0,1).toUpperCase();}
       const info=document.createElement("span");info.className="track-info";
       const title=document.createElement("strong");title.textContent=track.title;
       const artist=document.createElement("small");artist.textContent=track.artist;
@@ -350,14 +352,14 @@ document.addEventListener("DOMContentLoaded",function(){
       status.textContent=songs.length+" SONG"+(songs.length===1?"":"S")+" FOUND";
       songs.forEach(function(song){
         const row=document.createElement("article");row.className="explore-result";
-        const art=document.createElement("img");art.alt="";art.loading="lazy";art.src=song.artworkUrl100||"";
+        const art=document.createElement("img");art.alt="";art.loading="lazy";art.src=(song.artworkUrl100||"").replace(/\d+x\d+bb\./,"600x600bb.");
         const info=document.createElement("div");info.className="explore-result-info";
         const title=document.createElement("strong");title.textContent=song.trackName;
         const artist=document.createElement("small");artist.textContent=song.artistName+(song.collectionName?" · "+song.collectionName:"");
         info.append(title,artist);
         const add=document.createElement("button");add.type="button";add.textContent=tracks.some(function(item){return item.src===song.previewUrl;})?"ADDED":"＋ ADD";
         add.disabled=tracks.some(function(item){return item.src===song.previewUrl;});
-        add.addEventListener("click",function(){addTrackFromExplore({title:song.trackName,artist:song.artistName,previewUrl:song.previewUrl});add.textContent="ADDED";add.disabled=true;});
+        add.addEventListener("click",function(){addTrackFromExplore({title:song.trackName,artist:song.artistName,previewUrl:song.previewUrl,artwork:art.src});add.textContent="ADDED";add.disabled=true;});
         row.append(art,info,add);results.appendChild(row);
       });
     }catch(e){
@@ -379,12 +381,42 @@ document.addEventListener("DOMContentLoaded",function(){
     qsa(".playlist-side-link").forEach(function(el,i){el.classList.toggle("active",i===0);});
   }
 
+  const artworkCache=new Set();
+  async function resolveTrackArtwork(track){
+    const key=track.title+"|"+track.artist;
+    if(!track || track.artwork || artworkCache.has(key)) return;
+    artworkCache.add(key);
+    try{
+      const response=await fetch("https://itunes.apple.com/search?term="+encodeURIComponent(track.title+" "+track.artist)+"&entity=song&limit=8");
+      if(!response.ok) return;
+      const data=await response.json();
+      const clean=value=>String(value||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+      const title=clean(track.title),artist=clean(track.artist.split(/[·&]/)[0]);
+      const results=(data.results||[]).filter(item=>item.artworkUrl100);
+      results.sort((a,b)=>{
+        const score=item=>(clean(item.trackName)===title?3:clean(item.trackName).includes(title)||title.includes(clean(item.trackName))?1:0)+(clean(item.artistName).includes(artist)||artist.includes(clean(item.artistName))?2:0);
+        return score(b)-score(a);
+      });
+      if(results[0]){
+        track.artwork=results[0].artworkUrl100.replace(/\d+x\d+bb\./,"600x600bb.");
+        const row=qs('.track-choice[data-i="'+tracks.indexOf(track)+'"] .track-art');
+        if(row) row.innerHTML="<img src=\""+track.artwork+"\" alt=\"\" loading=\"lazy\">";
+        if(tracks[index]===track) updatePlaylistPlayer();
+      }
+    }catch(e){}
+  }
+  function loadTrackArtworks(){
+    let cursor=0;
+    async function worker(){while(cursor<tracks.length){const track=tracks[cursor++];await resolveTrackArtwork(track);}}
+    for(let i=0;i<4;i++) worker();
+  }
+
   function buildTracks(){
     const box=qs("#trackChoices");
     if(!box) return;
     box.innerHTML=tracks.map(function(track,i){
       return '<button class="track-choice" type="button" data-i="'+i+'" aria-label="Play or select '+track.title+' by '+track.artist+'" aria-pressed="false">'+
-        '<span class="track-play-mark" aria-hidden="true">▶</span><span class="track-art art-'+(i%8)+'" aria-hidden="true">'+String(track.title).slice(0,1).toUpperCase()+'</span>'+
+        '<span class="track-play-mark" aria-hidden="true">▶</span><span class="track-art art-'+(i%8)+'" aria-hidden="true">'+(track.artwork?'<img src="'+track.artwork+'" alt="" loading="lazy">':String(track.title).slice(0,1).toUpperCase())+'</span>'+
         '<span class="track-info"><strong>'+track.title+'</strong><small>'+track.artist+'</small></span><span class="track-duration" data-duration-for="'+i+'">--:--</span></button>';
     }).join("");
     box.addEventListener("click",function(event){
@@ -490,6 +522,7 @@ document.addEventListener("DOMContentLoaded",function(){
 
   async function enter(){
     if(entered || !intro) return;
+    if(audio) audio.play().catch(function(){});
     entered=true;
     index=0;
     closeSetup();
@@ -497,12 +530,7 @@ document.addEventListener("DOMContentLoaded",function(){
     document.body.classList.remove("locked");
     apply();
     render();
-
-    // Start playback directly inside the user's click/keypress gesture.
-    if(audio){
-      recordTrackPlay(0);
-      audio.play().catch(function(){});
-    }
+    if(audio) recordTrackPlay(0);
     if(wave) wave.classList.remove("paused");
 
     const profileRemote=await hitCounter("profile-views");
@@ -510,7 +538,8 @@ document.addEventListener("DOMContentLoaded",function(){
     if(profile && profileRemote!==null) profile.textContent=formatCount(PROFILE_BASE_VIEWS+profileRemote);
   }
 
-    if(intro){
+    loadTrackArtworks();
+  if(intro){
     intro.addEventListener("click",enter);
     intro.addEventListener("keydown",function(event){
       if(event.key==="Enter" || event.key===" "){
