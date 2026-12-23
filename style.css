@@ -2473,3 +2473,34 @@ body{
 body:before,body:after{display:none!important;content:none!important;opacity:0!important}
 .hero,.hero-grid,.hero-glow{background:transparent!important}
 .hero-glow{display:none!important}
+
+
+/* Smooth, consistent playlist open and close motion. */
+.setup-modal.playlist-mode{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transition:opacity .32s cubic-bezier(.22,.7,.18,1),visibility 0s linear .36s!important;
+}
+.setup-modal.playlist-mode.open{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  transition:opacity .32s cubic-bezier(.22,.7,.18,1),visibility 0s linear 0s!important;
+}
+.setup-modal.playlist-mode .setup-card{
+  opacity:0!important;
+  transform:translate3d(0,14px,0) scale(.985)!important;
+  transition:opacity .28s ease,transform .36s cubic-bezier(.2,.75,.25,1)!important;
+  will-change:opacity,transform;
+}
+.setup-modal.playlist-mode.open .setup-card{
+  opacity:1!important;
+  transform:translate3d(0,0,0) scale(1)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  .setup-modal.playlist-mode,.setup-modal.playlist-mode .setup-card{
+    transition:none!important;
+    transform:none!important;
+  }
+}
