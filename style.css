@@ -2159,3 +2159,24 @@ body :is(h1,h2,h3,h4,strong,b,.logo,.playlist-brand,.playlist-side-link b,.track
 }
 #intro.intro .intro-grid,#intro.intro .intro-edge,#intro.intro em,
 #intro.intro .intro-copy small,#intro.intro .intro-copy i{display:none!important}
+
+
+/* Keep the profile content, remove its surrounding card */
+.hero-inner{
+  width:min(690px,100%);
+  padding:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  backdrop-filter:none;
+  transform:none;
+  transform-style:flat;
+}
+.hero-inner:before,.hero-inner:after{display:none!important;content:none!important}
+.hero-inner:hover{
+  transform:none;
+  border-color:transparent;
+  box-shadow:none;
+}
+@media(max-width:700px){.hero-inner{padding:0;border-radius:0}.hero-inner:hover{transform:none}}
