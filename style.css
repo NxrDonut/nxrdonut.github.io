@@ -2094,3 +2094,16 @@ body :is(h1,h2,h3,h4,strong,b,.logo,.playlist-brand,.playlist-side-link b,.track
 .playlist-sidebar{background:linear-gradient(180deg,#080808,#050505)!important}
 .playlist-player{background:linear-gradient(110deg,rgba(27,27,27,.98),rgba(8,8,8,.98))!important}
 @media(pointer:fine){body,button,a,input,select{cursor:auto!important}}
+
+
+/* Keep playlist playback controls in view while the playlist scrolls. */
+.setup-modal.playlist-mode .playlist-player{
+  position:sticky!important;
+  bottom:0!important;
+  z-index:30!important;
+  margin-top:28px!important;
+  box-shadow:0 -14px 38px rgba(0,0,0,.62),0 16px 42px rgba(0,0,0,.38)!important;
+}
+@media(max-width:700px){
+  .setup-modal.playlist-mode .playlist-player{bottom:0!important;margin-top:20px!important}
+}
