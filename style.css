@@ -2366,3 +2366,11 @@ body{
   background-repeat:no-repeat!important;
   background-size:100% 100vh!important;
 }
+
+
+/* Close the playlist instantly without a fade or movement animation. */
+.setup-modal.playlist-mode,
+.setup-modal.playlist-mode .setup-card{
+  transition:none!important;
+  animation:none!important;
+}
