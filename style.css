@@ -2107,3 +2107,28 @@ body :is(h1,h2,h3,h4,strong,b,.logo,.playlist-brand,.playlist-side-link b,.track
 @media(max-width:700px){
   .setup-modal.playlist-mode .playlist-player{bottom:0!important;margin-top:20px!important}
 }
+
+
+/* Explore music catalogue */
+.playlist-side-link{font:inherit;text-align:left}
+.explore-panel{max-width:1000px;margin:0 auto;padding:12px 0 20px;color:#eee}
+.explore-panel[hidden]{display:none!important}
+.explore-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}
+.explore-heading small{font:700 8px Manrope;letter-spacing:.16em;color:#999}
+.explore-heading h2{margin:6px 0;font:800 clamp(24px,3vw,34px) Manrope;letter-spacing:-.05em}
+.explore-heading p{margin:0;color:#999;font-size:11px}
+.explore-heading>button,.explore-search button{border:1px solid #444;border-radius:6px;padding:10px 13px;background:#202020;color:#eee;font:700 9px Manrope;letter-spacing:.08em;cursor:pointer}
+.explore-search{display:flex;gap:9px;max-width:650px}
+.explore-search input{flex:1;min-width:0;border:1px solid #444;border-radius:7px;padding:14px 15px;background:#202020;color:#fff;font:500 12px Manrope;outline:none}
+.explore-search input:focus{border-color:#aaa;box-shadow:0 0 0 3px #fff1}
+.explore-search button{background:#eee;color:#080808;padding-inline:20px}
+.explore-status{margin:16px 0 9px;color:#999;font:600 9px Manrope;letter-spacing:.08em}
+.explore-results{display:grid;gap:7px}
+.explore-result{display:grid;grid-template-columns:48px minmax(0,1fr) auto;align-items:center;gap:13px;padding:9px;border:1px solid #ffffff0d;border-radius:7px;background:#ffffff06}
+.explore-result img{width:48px;height:48px;object-fit:cover;border-radius:4px;background:#222}
+.explore-result-info{display:grid;gap:5px;min-width:0}
+.explore-result-info strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}
+.explore-result-info small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#999;font-size:9px}
+.explore-result>button{border:1px solid #555;border-radius:5px;padding:9px 12px;background:#eee;color:#080808;font:700 8px Manrope;letter-spacing:.06em;cursor:pointer}
+.explore-result>button:disabled{background:#242424;color:#888;border-color:#333;cursor:default}
+@media(max-width:700px){.explore-heading{align-items:flex-start;flex-direction:column}.explore-search{gap:6px}.explore-search button{padding-inline:12px}.explore-result{grid-template-columns:40px minmax(0,1fr) auto;gap:9px}.explore-result img{width:40px;height:40px}.explore-result>button{padding:8px}}
