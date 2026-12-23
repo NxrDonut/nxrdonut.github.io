@@ -2295,3 +2295,38 @@ body:before,body:after{display:none!important;opacity:0!important;background:non
 }
 
 .track-art{overflow:hidden}.track-art img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}.playlist-player-art{overflow:hidden}.playlist-player-art img{display:block;width:100%;height:100%;object-fit:cover}
+
+
+/* Clean top-to-bottom charcoal fade: soft grey above, pure black below */
+html,body{
+  min-height:100%;
+  background:#000!important;
+}
+body{
+  background:linear-gradient(
+    180deg,
+    #303030 0%,
+    #282828 14%,
+    #1d1d1d 32%,
+    #101010 54%,
+    #070707 76%,
+    #000000 100%
+  )!important;
+  background-attachment:fixed!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100vh!important;
+}
+body:before,body:after{
+  display:none!important;
+  content:none!important;
+  opacity:0!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+}
+.hero,.hero-grid,.hero-glow{
+  background:transparent!important;
+  filter:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.hero-glow{display:none!important}
