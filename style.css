@@ -2330,3 +2330,21 @@ body:before,body:after{
   -webkit-backdrop-filter:none!important;
 }
 .hero-glow{display:none!important}
+
+
+/* 65% deep black with a soft charcoal blend across the upper 35% */
+html,body{min-height:100%;background:#000!important}
+body{
+  background:linear-gradient(180deg,
+    #303030 0%,
+    #292929 7%,
+    #1d1d1d 17%,
+    #101010 26%,
+    #050505 32%,
+    #000000 35%,
+    #000000 100%
+  )!important;
+  background-attachment:fixed!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100vh!important;
+}
