@@ -2132,3 +2132,30 @@ body :is(h1,h2,h3,h4,strong,b,.logo,.playlist-brand,.playlist-side-link b,.track
 .explore-result>button{border:1px solid #555;border-radius:5px;padding:9px 12px;background:#eee;color:#080808;font:700 8px Manrope;letter-spacing:.06em;cursor:pointer}
 .explore-result>button:disabled{background:#242424;color:#888;border-color:#333;cursor:default}
 @media(max-width:700px){.explore-heading{align-items:flex-start;flex-direction:column}.explore-search{gap:6px}.explore-search button{padding-inline:12px}.explore-result{grid-template-columns:40px minmax(0,1fr) auto;gap:9px}.explore-result img{width:40px;height:40px}.explore-result>button{padding:8px}}
+
+
+/* Minimal full-black entry screen */
+#intro.intro{
+  position:fixed!important;
+  inset:0!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  background:#000!important;
+  background-image:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  filter:none!important;
+  opacity:1;
+}
+#intro.intro:before,#intro.intro:after{display:none!important;content:none!important}
+#intro.intro .intro-copy{display:block!important;text-align:center!important;filter:none!important;backdrop-filter:none!important}
+#intro.intro .intro-copy strong{
+  display:block!important;
+  color:#fff!important;
+  font:700 clamp(19px,2.5vw,27px)/1.2 Manrope,sans-serif!important;
+  letter-spacing:.04em!important;
+  text-shadow:none!important;
+}
+#intro.intro .intro-grid,#intro.intro .intro-edge,#intro.intro em,
+#intro.intro .intro-copy small,#intro.intro .intro-copy i{display:none!important}
