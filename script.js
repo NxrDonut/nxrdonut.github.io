@@ -10,6 +10,8 @@ document.addEventListener("DOMContentLoaded",function(){
   const pause=qs("#musicPause");
   const skip=qs("#musicSkip");
   const fullscreenToggle=qs("#fullscreenToggle");
+  const menuToggle=qs("#menuToggle");
+  const siteNav=qs("#siteNav");
   const volumeToggle=qs("#volumeToggle");
   const volumeSlider=qs("#volumeSlider");
   const volumeValue=qs("#volumeValue");
@@ -478,6 +480,28 @@ document.addEventListener("DOMContentLoaded",function(){
     });
   }
 
+  function setMenuOpen(open){
+    if(!menuToggle || !siteNav) return;
+    siteNav.classList.toggle("menu-open",open);
+    menuToggle.classList.toggle("active",open);
+    menuToggle.setAttribute("aria-expanded",String(open));
+    menuToggle.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");
+  }
+  if(menuToggle){
+    menuToggle.addEventListener("click",function(event){
+      event.stopPropagation();
+      setMenuOpen(!siteNav.classList.contains("menu-open"));
+    });
+  }
+  if(siteNav){
+    siteNav.querySelectorAll("a").forEach(function(link){
+      link.addEventListener("click",function(){setMenuOpen(false);});
+    });
+  }
+  document.addEventListener("click",function(event){
+    if(siteNav && menuToggle && !siteNav.contains(event.target) && !menuToggle.contains(event.target)) setMenuOpen(false);
+  });
+
   if(fullscreenToggle){
     fullscreenToggle.addEventListener("click",async function(event){
       event.stopPropagation();
@@ -524,6 +548,7 @@ document.addEventListener("DOMContentLoaded",function(){
 
   document.addEventListener("keydown",function(event){
     if(event.key==="Escape" && setup && setup.classList.contains("open")) closeSetup();
+    if(event.key==="Escape") setMenuOpen(false);
   });
 
   qsa('a[href^="#"]').forEach(function(link){
