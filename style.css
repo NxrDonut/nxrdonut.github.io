@@ -2452,3 +2452,24 @@ body:before,body:after{display:none!important;content:none!important;opacity:0!i
 @media(prefers-reduced-motion:reduce){
   #intro.intro,#intro.intro .intro-copy strong{animation:none!important;transition:none!important}
 }
+
+
+/* Simple two-tone background: pure black at the bottom, gradually lighter charcoal toward the top. */
+html,body{min-height:100%;background:#000!important}
+body{
+  background:linear-gradient(180deg,
+    #686868 0%,
+    #555555 16%,
+    #414141 32%,
+    #2d2d2d 48%,
+    #1b1b1b 64%,
+    #0b0b0b 82%,
+    #000000 100%
+  )!important;
+  background-attachment:fixed!important;
+  background-repeat:no-repeat!important;
+  background-size:100% 100vh!important;
+}
+body:before,body:after{display:none!important;content:none!important;opacity:0!important}
+.hero,.hero-grid,.hero-glow{background:transparent!important}
+.hero-glow{display:none!important}
